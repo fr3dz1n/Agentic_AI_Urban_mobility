@@ -1,0 +1,15 @@
+.env
+*.env
+# Python artifacts and virtual environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+#Output images and checkpoints
+experiment_results.png
+*.log
+#VS Code and OS files
+.vscode/
+.DS_Store
+
