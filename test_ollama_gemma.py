@@ -44,7 +44,7 @@ def main():
             "/api/generate",
             {
                 "model": MODEL,
-                "prompt": "In one short sentence, say hello and confirm you are running.",
+                "prompt": "what is supposedly the meaning of life?",
                 "stream": False,
                 "think": False,
                 "options": {"num_predict": 80},
