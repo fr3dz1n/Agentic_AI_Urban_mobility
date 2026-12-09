@@ -77,7 +77,7 @@ def run_topology_comparison(ticks: int = 15):
     print(f"Plots saved successfully to: {output_path}\n")
 
 def run_consistency_trials(trials: int = 3):
-    """Executes N=3 agentic workflow consistency runs with Gemini.""" 
+    """Executes N=3 agentic workflow consistency runs with local Gemma.""" 
     print("=" * 60) 
     print(f"2. RUNNING AGENTIC CONSISTENCY PROTOCOL (N={trials} runs)") 
     print("=" * 60) 
@@ -91,7 +91,7 @@ def run_consistency_trials(trials: int = 3):
         
     results = [] 
     for i in range(1, trials + 1): 
-        print(f"\n[Trial #{i}/{trials}] Invoking 4-Agent Crew with Gemini...") 
+        print(f"\n[Trial #{i}/{trials}] Invoking 4-Agent Crew with local Gemma...") 
         try: 
             output = run_agentic_optimization(sample_network_state) 
             preview = str(output).strip()[:180].replace("\n", " ") 

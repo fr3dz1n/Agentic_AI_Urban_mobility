@@ -6,13 +6,11 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "crewai>=1.15.49",
-    "google-genai>=3.7.0",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "mesa>=3.5.4",
     "networkx>=3.7",
     "pydantic>=2.12.5",
-    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]

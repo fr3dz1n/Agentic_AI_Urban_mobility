@@ -1,16 +1,12 @@
 """crew_agents.py": 4-Agent Orchestration with SDG guardrail"""
-import os
 from crewai import Agent, Task, Crew, Process, LLM
-from dotenv import load_dotenv
 from schemas import NetworkStrategy, SDGAuditReport
 from tools import solve_node_cournot, audit_regulatory_constraints, calculate_sdg_equity_ratio
 
-load_dotenv()
-
-# Universal LLM loader
+# Local Ollama model
 llm = LLM(
-    model='gemini/gemini-3.5-flash-lite',
-    api_key=os.getenv('GEMINI_API_KEY'),
+    model='ollama/gemma4:e2b',
+    base_url='http://localhost:11434',
     temperature=0.1
 )
 
