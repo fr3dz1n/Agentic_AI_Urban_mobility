@@ -13,3 +13,5 @@ experiment_results.png
 .vscode/
 .DS_Store
 
+*:Zone.Identifier
+*.zip
