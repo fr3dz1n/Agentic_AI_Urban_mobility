@@ -1,0 +1,6962 @@
+[
+  {
+    "topology": "small_world",
+    "tick": 1,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 40.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 40.0
+          }
+        ],
+        "rationale": "The fleet is allocated 40 vehicles per node, resulting in a total fleet size of 320, which is well within the city capacity of 1400.0. This balanced allocation aims to capture significant ridership across all nodes by providing a substantial presence, while respecting the per-node maximum of 90 vehicles. This strategy prioritizes broad coverage over exploiting minor demand differences, ensuring a stable and competitive presence."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 10.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes a balanced distribution across all 8 nodes, assigning 10 vehicles to each node. This strategy respects the per-node maximum limit of 90 vehicles and keeps the total fleet size (80 vehicles) well within the city budget cap of 700.0. This approach aims for equitable coverage while ensuring a reasonable presence in all areas, which is a foundational strategy when specific optimization results are unavailable, balancing potential demand across all nodes."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 123.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 121.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 118.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 124.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 125.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 40.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 118.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 1,
+      "City_Total_Fleet": 400.0,
+      "VeloGrid_Total_Fleet": 320.0,
+      "MetroMove_Total_Fleet": 80.0,
+      "Average_Market_Price": 122.14125,
+      "VeloGrid_Revenue_EUR": 39085.2,
+      "MetroMove_Revenue_EUR": 9771.3,
+      "VeloGrid_Operating_Cost_EUR": 11200.0,
+      "MetroMove_Operating_Cost_EUR": 3600.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 27885.199999999997,
+      "MetroMove_Profit_EUR": 6171.299999999999,
+      "VeloGrid_Peripheral_Fleet": 200.0,
+      "VeloGrid_Central_Fleet": 120.0,
+      "MetroMove_Peripheral_Fleet": 50.0,
+      "MetroMove_Central_Fleet": 30.0,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 1,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 400.0,
+      "company_totals": {
+        "VeloGrid": 320.0,
+        "MetroMove": 80.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            40.0,
+            40.0,
+            40.0,
+            40.0,
+            40.0
+          ],
+          "core_fleets": [
+            40.0,
+            40.0,
+            40.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "core_fleets": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 200.0,
+          "central_fleet": 120.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 39085.2,
+          "fine_eur": 0.0,
+          "profit_eur": 27885.199999999997
+        },
+        "MetroMove": {
+          "peripheral_fleet": 50.0,
+          "central_fleet": 30.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 9771.3,
+          "fine_eur": 0.0,
+          "profit_eur": 6171.299999999999
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Results"
+  },
+  {
+    "topology": "small_world",
+    "tick": 2,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 50.0
+          }
+        ],
+        "rationale": "The fleet is allocated 50 vehicles per node, resulting in a total fleet size of 350, which is well within the city capacity of 1400.0 and the city budget of 700.0. This allocation slightly increases the fleet size from the previous round (320) to better compete for ridership across all nodes, given the high demand observed in the market data. This strategy maintains a balanced presence while ensuring compliance with all fleet constraints."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 10.0
+          }
+        ],
+        "rationale": "The fleet allocation is set to 10 vehicles per node, resulting in a total fleet size of 80 vehicles. This proposal maintains a balanced distribution across all nodes, respects the per-node maximum limit of 110 vehicles, and keeps the total fleet size well within the city budget cap of 700.0. This strategy prioritizes equitable coverage while ensuring a reasonable presence in all areas."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 123.43
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 120.57
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 117.71
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 124.38
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 125.33000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.0
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.0
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 117.71
+      }
+    ],
+    "outcomes": {
+      "Tick": 2,
+      "City_Total_Fleet": 480.0,
+      "VeloGrid_Total_Fleet": 400.0,
+      "MetroMove_Total_Fleet": 80.0,
+      "Average_Market_Price": 121.64125,
+      "VeloGrid_Revenue_EUR": 48656.5,
+      "MetroMove_Revenue_EUR": 9731.3,
+      "VeloGrid_Operating_Cost_EUR": 14000.0,
+      "MetroMove_Operating_Cost_EUR": 3600.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 34656.5,
+      "MetroMove_Profit_EUR": 6131.299999999999,
+      "VeloGrid_Peripheral_Fleet": 250.0,
+      "VeloGrid_Central_Fleet": 150.0,
+      "MetroMove_Peripheral_Fleet": 50.0,
+      "MetroMove_Central_Fleet": 30.0,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 2,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 480.0,
+      "company_totals": {
+        "VeloGrid": 400.0,
+        "MetroMove": 80.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            50.0,
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "core_fleets": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "core_fleets": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 250.0,
+          "central_fleet": 150.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 48656.5,
+          "fine_eur": 0.0,
+          "profit_eur": 34656.5
+        },
+        "MetroMove": {
+          "peripheral_fleet": 50.0,
+          "central_fleet": 30.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 9731.3,
+          "fine_eur": 0.0,
+          "profit_eur": 6131.299999999999
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Review"
+  },
+  {
+    "topology": "small_world",
+    "tick": 3,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which utilizes the entire city budget of 700.0 EUR, resulting in 87.5 vehicles per node. This strategy ensures an equitable distribution across all nodes while maximizing coverage within the budget constraints and respecting the per-node maximum vehicle limit of 140.0. This approach aims for a balanced presence to compete effectively for ridership."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 10.0
+          }
+        ],
+        "rationale": "The fleet allocation proposes 10 vehicles for every node, resulting in a total fleet of 80 vehicles, which is well within the city budget cap of 700.0. This strategy ensures a balanced distribution across all nodes, respecting the per-node maximums, and serves as a safe, equitable starting point given the lack of a valid optimization result from the calculation tool."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 121.555
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 118.695
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 115.835
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.505
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 123.45500000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 120.125
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 120.125
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 115.835
+      }
+    ],
+    "outcomes": {
+      "Tick": 3,
+      "City_Total_Fleet": 780.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 80.0,
+      "Average_Market_Price": 119.76625,
+      "VeloGrid_Revenue_EUR": 83836.375,
+      "MetroMove_Revenue_EUR": 9581.3,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 3600.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 59336.375,
+      "MetroMove_Profit_EUR": 5981.299999999999,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 50.0,
+      "MetroMove_Central_Fleet": 30.0,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 3,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 780.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 80.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "core_fleets": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 83836.375,
+          "fine_eur": 0.0,
+          "profit_eur": 59336.375
+        },
+        "MetroMove": {
+          "peripheral_fleet": 50.0,
+          "central_fleet": 30.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 9581.3,
+          "fine_eur": 0.0,
+          "profit_eur": 5981.299999999999
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "small_world",
+    "tick": 4,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, resulting in a total fleet size of 612.5, which respects the city capacity of 1400.0 and the per-node maximum of 140.0. This allocation mirrors the successful strategy from the previous round, ensuring a balanced presence across all nodes to maximize ridership capture while maintaining fleet compliance and competitive positioning."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 10.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 10.0
+          }
+        ],
+        "rationale": "The fleet allocation proposes 10 vehicles for every node, resulting in a total fleet of 80 vehicles. This strategy maintains a balanced distribution across all nodes, respecting the per-node maximum limit of 62.5 vehicles and staying well within the city budget cap of 700.0 EUR. This approach aligns with the previous successful strategy, prioritizing equitable coverage across all nodes while ensuring fleet constraints are strictly met."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 121.555
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 118.695
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 115.835
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 122.505
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 123.45500000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 120.125
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 120.125
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 10.0,
+        "node_price": 115.835
+      }
+    ],
+    "outcomes": {
+      "Tick": 4,
+      "City_Total_Fleet": 780.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 80.0,
+      "Average_Market_Price": 119.76625,
+      "VeloGrid_Revenue_EUR": 83836.375,
+      "MetroMove_Revenue_EUR": 9581.3,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 3600.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 59336.375,
+      "MetroMove_Profit_EUR": 5981.299999999999,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 50.0,
+      "MetroMove_Central_Fleet": 30.0,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 4,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 780.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 80.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "core_fleets": [
+            10.0,
+            10.0,
+            10.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 83836.375,
+          "fine_eur": 0.0,
+          "profit_eur": 59336.375
+        },
+        "MetroMove": {
+          "peripheral_fleet": 50.0,
+          "central_fleet": 30.0,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 9581.3,
+          "fine_eur": 0.0,
+          "profit_eur": 5981.299999999999
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "The audit confirms that the total fleet size is compliant with the city cap, and both companies met their individual equity ratio requirements. No fines were calculated for either company, and the VeloGrid discount was not triggered."
+  },
+  {
+    "topology": "small_world",
+    "tick": 5,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, totaling 700.0 vehicles, which respects the city budget and fleet capacity. This balanced distribution ensures a competitive presence across all nodes, aligning with the goal of maximizing profitable per-node fleet allocation while adhering to all constraints."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 62.5 vehicles for every node. This allocation respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) well within the city budget cap of 700.0 EUR. This strategy aims for optimal capacity-bounded response while balancing coverage across all nodes."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 5,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 5,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "small_world",
+    "tick": 6,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 87.5 vehicles for every node. This strategy ensures a balanced presence across all nodes, maximizing competitive ridership capture while strictly adhering to the per-node maximum limit of 87.5 vehicles and staying within the city's total budget of 700.0 EUR. This aligns with the goal of choosing a profitable per-node allocation by ensuring broad coverage."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is set to 62.5 vehicles for every node, resulting in a total fleet of 500.0 vehicles. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size well within the city budget cap of 1400.0 EUR. This strategy aligns with the previous successful allocation (Tick 5), which was determined to be a capacity-bounded best response, ensuring balanced coverage across all nodes while strictly adhering to fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 6,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 6,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit of fleet compliance and equity ratios based on deterministic audit results."
+  },
+  {
+    "topology": "small_world",
+    "tick": 7,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 700.0 vehicles, which adheres to the city budget and individual node maximums. This allocation is based on the calculated best response, aiming for a balanced presence across all nodes to maximize competitive ridership capture while ensuring fleet compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "This proposal reflects the capacity-bounded best response calculated by the system. It allocates 62.5 vehicles to every node, respecting the per-node maximum limit of 62.5 and keeping the total fleet size (500.0) within the city budget cap of 1400.0 EUR. This allocation ensures balanced coverage across all nodes while adhering to all fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 7,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 7,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Results"
+  },
+  {
+    "topology": "small_world",
+    "tick": 8,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 700.0 vehicles, which adheres to the city budget and individual node maximums. This balanced distribution ensures a competitive presence across all nodes, maximizing profitable per-node fleet allocation while maintaining fleet compliance and learning from previous successful strategies."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the capacity-bounded best response calculated by the system, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) within the city budget cap of 1400.0 EUR. This allocation ensures balanced coverage across all nodes while adhering to all fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 8,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 8,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Results"
+  },
+  {
+    "topology": "small_world",
+    "tick": 9,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 700.0 vehicles. This allocation respects the per-node maximum of 87.5 and the city capacity of 1400.0. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes to maximize competitive ridership capture while maintaining fleet compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation proposes 62.5 vehicles for every node. This strategy respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (437.5 vehicles) well within the city budget cap of 1400.0 EUR. This allocation aligns with the previous successful capacity-bounded response, ensuring balanced coverage across all nodes while strictly adhering to all fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 9,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 9,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Results"
+  },
+  {
+    "topology": "small_world",
+    "tick": 10,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is set to 87.5 vehicles for every node, totaling 700.0 vehicles. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes, maximizing competitive ridership capture while strictly adhering to the per-node maximum limit of 87.5 vehicles and staying well within the city's total capacity of 1400.0. This approach leverages learned successful strategies for fleet deployment."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) within the city budget cap of 700.0 EUR. This allocation ensures balanced coverage across all nodes."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 10,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 10,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "small_world",
+    "tick": 11,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is set to 87.5 vehicles for every node, totaling 700.0 vehicles. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes, maximizing competitive ridership capture while strictly adhering to the per-node maximum limit of 87.5 vehicles and staying within the city's total capacity of 1400.0."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size within the city budget cap of 700.0 EUR. This allocation ensures balanced coverage across all nodes while adhering to all fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 11,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 11,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "small_world",
+    "tick": 12,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 612.5 vehicles. This allocation adheres to the per-node maximum of 87.5 vehicles and stays well within the city's total capacity of 1400.0. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes to maximize competitive ridership capture while maintaining fleet compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) within the city budget cap of 700.0 EUR. This allocation ensures balanced coverage across all nodes."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 12,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 12,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "small_world",
+    "tick": 13,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 612.5 vehicles. This allocation adheres to the per-node maximum of 87.5 vehicles and stays well within the city's total capacity of 1400.0. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes to maximize competitive ridership capture while maintaining fleet compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the capacity-bounded best response calculated by the system, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) within the city budget cap of 700.0 EUR. This allocation ensures balanced coverage across all nodes while adhering to all fleet constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 13,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 13,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "The audit confirms city fleet cap compliance. No mandatory social discount was triggered. Both companies met their individual equity ratio requirements."
+  },
+  {
+    "topology": "small_world",
+    "tick": 14,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet is allocated 87.5 vehicles per node, totaling 612.5 vehicles. This allocation adheres to the per-node maximum of 87.5 vehicles and stays well within the city's total capacity of 1400.0. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes to maximize competitive ridership capture while maintaining fleet compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation proposes 62.5 vehicles for every node. This strategy aligns with the previous successful capacity-bounded response, ensuring balanced coverage across all nodes while strictly adhering to the per-node maximum limit of 62.5 vehicles. The total fleet size of 500.0 vehicles is within the city fleet cap constraint. This allocation maintains the established, compliant equity ratio."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 14,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 14,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "small_world",
+    "tick": 15,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 87.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 87.5
+          }
+        ],
+        "rationale": "The fleet allocation is set to 87.5 vehicles for every node, totaling 612.5 vehicles. This strategy mirrors the successful allocation from previous rounds, ensuring a balanced presence across all nodes, maximizing competitive ridership capture while strictly adhering to the per-node maximum limit of 87.5 vehicles and staying well within the city's total capacity of 1400.0."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 1,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 2,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 3,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 4,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 5,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 6,
+            "vehicles": 62.5
+          },
+          {
+            "node_id": 7,
+            "vehicles": 62.5
+          }
+        ],
+        "rationale": "The fleet allocation is based on the calculated best response, which recommends 62.5 vehicles for every node. This proposal respects the per-node maximum limit of 62.5 vehicles and keeps the total fleet size (500.0) within the city budget cap of 700.0 EUR. This allocation ensures balanced coverage across all nodes."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 118.93
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 116.07
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 119.88
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 120.83000000000001
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 117.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 87.5,
+        "MetroMove_vehicles": 62.5,
+        "node_price": 113.21
+      }
+    ],
+    "outcomes": {
+      "Tick": 15,
+      "City_Total_Fleet": 1200.0,
+      "VeloGrid_Total_Fleet": 700.0,
+      "MetroMove_Total_Fleet": 500.0,
+      "Average_Market_Price": 117.14125,
+      "VeloGrid_Revenue_EUR": 81998.875,
+      "MetroMove_Revenue_EUR": 58570.625,
+      "VeloGrid_Operating_Cost_EUR": 24500.0,
+      "MetroMove_Operating_Cost_EUR": 22500.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 57498.875,
+      "MetroMove_Profit_EUR": 36070.625,
+      "VeloGrid_Peripheral_Fleet": 437.5,
+      "VeloGrid_Central_Fleet": 262.5,
+      "MetroMove_Peripheral_Fleet": 312.5,
+      "MetroMove_Central_Fleet": 187.5,
+      "VeloGrid_Equity_Ratio": 1.667,
+      "MetroMove_Equity_Ratio": 1.667,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 15,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1200.0,
+      "company_totals": {
+        "VeloGrid": 700.0,
+        "MetroMove": 500.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            87.5,
+            87.5,
+            87.5,
+            87.5,
+            87.5
+          ],
+          "core_fleets": [
+            87.5,
+            87.5,
+            87.5
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            62.5,
+            62.5,
+            62.5,
+            62.5,
+            62.5
+          ],
+          "core_fleets": [
+            62.5,
+            62.5,
+            62.5
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 437.5,
+          "central_fleet": 262.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 81998.875,
+          "fine_eur": 0.0,
+          "profit_eur": 57498.875
+        },
+        "MetroMove": {
+          "peripheral_fleet": 312.5,
+          "central_fleet": 187.5,
+          "equity_ratio": 1.667,
+          "equity_compliant": true,
+          "gross_revenue_eur": 58570.625,
+          "fine_eur": 0.0,
+          "profit_eur": 36070.625
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review of Mobility Fleet Compliance for Tick 15"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 1,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 150.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 50.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 50.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes Node 0 due to its significantly higher demand (180.0) and high potential revenue, while maintaining an equitable distribution across the peripheral nodes (Nodes 1-7) by allocating 50 vehicles each. The total fleet size is 500, which respects the city fleet capacity of 1400.0. This balanced approach aims to maximize profitable per-node fleet by addressing high demand while ensuring fairness across the rest of the network."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 0.0
+          }
+        ],
+        "rationale": "Given the extremely tight city budget constraint (700.0 EUR, limiting total fleet size to 15 vehicles), the strategy prioritizes maximizing coverage in high-demand areas while adhering to the budget. Node 0, which has the highest demand (180.0), receives 1 vehicle. Peripheral nodes receive 1 vehicle each to ensure basic coverage. The total fleet size is 6 vehicles, resulting in a total cost of 270.0 EUR, which is well within the budget. This allocation is conservative but ensures presence in key locations."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 150.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 172.45
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 117.45
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 50.0,
+        "MetroMove_vehicles": 0.0,
+        "node_price": 117.5
+      }
+    ],
+    "outcomes": {
+      "Tick": 1,
+      "City_Total_Fleet": 507.0,
+      "VeloGrid_Total_Fleet": 500.0,
+      "MetroMove_Total_Fleet": 7.0,
+      "Average_Market_Price": 124.33125,
+      "VeloGrid_Revenue_EUR": 66977.5,
+      "MetroMove_Revenue_EUR": 877.15,
+      "VeloGrid_Operating_Cost_EUR": 17500.0,
+      "MetroMove_Operating_Cost_EUR": 315.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 49477.5,
+      "MetroMove_Profit_EUR": 562.15,
+      "VeloGrid_Peripheral_Fleet": 350.0,
+      "VeloGrid_Central_Fleet": 150.0,
+      "MetroMove_Peripheral_Fleet": 6.0,
+      "MetroMove_Central_Fleet": 1.0,
+      "VeloGrid_Equity_Ratio": 2.333,
+      "MetroMove_Equity_Ratio": 6.0,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 1,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 507.0,
+      "company_totals": {
+        "VeloGrid": 500.0,
+        "MetroMove": 7.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            50.0,
+            50.0,
+            50.0,
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "core_fleets": [
+            150.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "core_fleets": [
+            1.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 350.0,
+          "central_fleet": 150.0,
+          "equity_ratio": 2.333,
+          "equity_compliant": true,
+          "gross_revenue_eur": 66977.5,
+          "fine_eur": 0.0,
+          "profit_eur": 49477.5
+        },
+        "MetroMove": {
+          "peripheral_fleet": 6.0,
+          "central_fleet": 1.0,
+          "equity_ratio": 6.0,
+          "equity_compliant": true,
+          "gross_revenue_eur": 877.15,
+          "fine_eur": 0.0,
+          "profit_eur": 562.15
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review of Fleet Compliance and Equity Ratios"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 2,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 180.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 149.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 150.0
+          }
+        ],
+        "rationale": "The fleet allocation is determined by calculating the capacity-bounded best response for all nodes, constrained by a city budget of 700.0 EUR and a marginal cost of 35.0 EUR per vehicle. This proposal prioritizes maximizing profitable per-node fleet by balancing demand (demand_a values) against node capacity constraints and the city budget. The resulting allocation respects all maximum vehicle limits and the total city fleet capacity. Node 0 receives a high allocation due to its high demand, while peripheral nodes are allocated near their capacity limits to ensure competitive coverage across the network."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 0.0
+          }
+        ],
+        "rationale": "Given the strict city budget of 700.0 EUR, which limits the total fleet size to approximately 15 vehicles (700 / 45), a conservative allocation strategy is employed to ensure budget compliance while maintaining basic coverage. Node 0, having the highest demand (180.0), receives 1 vehicle. Peripheral nodes receive 1 vehicle each to ensure presence. This allocation results in a total fleet of 7 vehicles, costing 315.0 EUR, which is well within the budget and ensures fleet compliance."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 180.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 170.95
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 149.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 112.5
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 150.0,
+        "MetroMove_vehicles": 0.0,
+        "node_price": 112.5
+      }
+    ],
+    "outcomes": {
+      "Tick": 2,
+      "City_Total_Fleet": 1231.0,
+      "VeloGrid_Total_Fleet": 1224.0,
+      "MetroMove_Total_Fleet": 7.0,
+      "Average_Market_Price": 119.80625,
+      "VeloGrid_Revenue_EUR": 125987.84999999999,
+      "MetroMove_Revenue_EUR": 845.95,
+      "VeloGrid_Operating_Cost_EUR": 42840.0,
+      "MetroMove_Operating_Cost_EUR": 315.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 83147.84999999999,
+      "MetroMove_Profit_EUR": 530.95,
+      "VeloGrid_Peripheral_Fleet": 1044.0,
+      "VeloGrid_Central_Fleet": 180.0,
+      "MetroMove_Peripheral_Fleet": 6.0,
+      "MetroMove_Central_Fleet": 1.0,
+      "VeloGrid_Equity_Ratio": 5.8,
+      "MetroMove_Equity_Ratio": 6.0,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": true,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 2,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 1231.0,
+      "company_totals": {
+        "VeloGrid": 1224.0,
+        "MetroMove": 7.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            149.0,
+            149.0,
+            149.0,
+            149.0,
+            149.0,
+            149.0,
+            150.0
+          ],
+          "core_fleets": [
+            180.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "core_fleets": [
+            1.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 1044.0,
+          "central_fleet": 180.0,
+          "equity_ratio": 5.8,
+          "equity_compliant": true,
+          "gross_revenue_eur": 125987.84999999999,
+          "fine_eur": 0.0,
+          "profit_eur": 83147.84999999999
+        },
+        "MetroMove": {
+          "peripheral_fleet": 6.0,
+          "central_fleet": 1.0,
+          "equity_ratio": 6.0,
+          "equity_compliant": true,
+          "gross_revenue_eur": 845.95,
+          "fine_eur": 0.0,
+          "profit_eur": 530.95
+        }
+      },
+      "velogrid_discount_triggered": true
+    },
+    "regulator_assessment": "Regulatory Compliance Review"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 3,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 4.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 2.0
+          }
+        ],
+        "rationale": "The fleet allocation is constrained by the city budget of 700.0 EUR, allowing a maximum total fleet size of 20 vehicles (700 / 35.0). This proposal allocates 4 vehicles to the high-demand Node 0 and 2 vehicles to all other peripheral nodes to ensure equitable coverage while strictly adhering to the budget constraint. This balanced approach prioritizes maximizing profitable per-node fleet within the financial limits."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 0.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes budget compliance (Total fleet size 7 vehicles, cost 315.0 EUR, well within the 700.0 EUR budget) while ensuring presence in all peripheral nodes as per previous successful strategy. Node 0, having the highest demand (180.0), receives 1 vehicle to maximize coverage in a high-demand area. This allocation maintains fleet compliance and avoids regulatory fines, aligning with the conservative, budget-conscious approach learned from prior rounds."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 4.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 179.75
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.85
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 2.0,
+        "MetroMove_vehicles": 0.0,
+        "node_price": 119.9
+      }
+    ],
+    "outcomes": {
+      "Tick": 3,
+      "City_Total_Fleet": 25.0,
+      "VeloGrid_Total_Fleet": 18.0,
+      "MetroMove_Total_Fleet": 7.0,
+      "Average_Market_Price": 127.34375,
+      "VeloGrid_Revenue_EUR": 2397.0,
+      "MetroMove_Revenue_EUR": 898.8499999999999,
+      "VeloGrid_Operating_Cost_EUR": 630.0,
+      "MetroMove_Operating_Cost_EUR": 315.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 1767.0,
+      "MetroMove_Profit_EUR": 583.8499999999999,
+      "VeloGrid_Peripheral_Fleet": 14.0,
+      "VeloGrid_Central_Fleet": 4.0,
+      "MetroMove_Peripheral_Fleet": 6.0,
+      "MetroMove_Central_Fleet": 1.0,
+      "VeloGrid_Equity_Ratio": 3.5,
+      "MetroMove_Equity_Ratio": 6.0,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 3,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 25.0,
+      "company_totals": {
+        "VeloGrid": 18.0,
+        "MetroMove": 7.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "core_fleets": [
+            4.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "core_fleets": [
+            1.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 14.0,
+          "central_fleet": 4.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 2397.0,
+          "fine_eur": 0.0,
+          "profit_eur": 1767.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 6.0,
+          "central_fleet": 1.0,
+          "equity_ratio": 6.0,
+          "equity_compliant": true,
+          "gross_revenue_eur": 898.8499999999999,
+          "fine_eur": 0.0,
+          "profit_eur": 583.8499999999999
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "The audit confirms city fleet compliance and node capacity compliance. VeloGrid met its individual equity ratio requirement, and MetroMove also met its individual equity ratio requirement. No fines were calculated for either company, and the VeloGrid discount was not triggered."
+  },
+  {
+    "topology": "radial_star",
+    "tick": 4,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 5.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation is determined by balancing high demand at Node 0 (demand 180.0) with equitable distribution across peripheral nodes (Nodes 1-7). Given the severe city budget constraint (max fleet size of 20 vehicles based on 700 EUR budget), this proposal allocates 5 vehicles to the high-demand Node 0 and 1 vehicle to each peripheral node to ensure coverage while staying well within the budget. This strategy aims for a profitable per-node allocation by prioritizing demand where possible within financial limits."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing coverage in high-demand areas while strictly adhering to the city budget (Max 15 vehicles, 700.0 EUR budget). The total fleet size is 8 vehicles, costing 360.0 EUR, which is well within budget. Node 0, having the highest demand (180.0), receives 2 vehicles to better capture ridership. All other peripheral nodes receive 1 vehicle to ensure basic presence, maintaining a conservative yet performance-oriented strategy based on prior successful rounds."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 5.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 179.65
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 1.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 119.9
+      }
+    ],
+    "outcomes": {
+      "Tick": 4,
+      "City_Total_Fleet": 21.0,
+      "VeloGrid_Total_Fleet": 12.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 127.36875,
+      "VeloGrid_Revenue_EUR": 1737.55,
+      "MetroMove_Revenue_EUR": 1198.6000000000001,
+      "VeloGrid_Operating_Cost_EUR": 420.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 1317.55,
+      "MetroMove_Profit_EUR": 793.6000000000001,
+      "VeloGrid_Peripheral_Fleet": 7.0,
+      "VeloGrid_Central_Fleet": 5.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 1.4,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 4,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 21.0,
+      "company_totals": {
+        "VeloGrid": 12.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            5.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 5.0,
+          "equity_ratio": 1.4,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1737.55,
+          "fine_eur": 0.0,
+          "profit_eur": 1317.55
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1198.6000000000001,
+          "fine_eur": 0.0,
+          "profit_eur": 793.6000000000001
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 5,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 134.4
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.7
+          }
+        ],
+        "rationale": "The fleet allocation is based on the capacity-bounded best response calculated by the system, constrained by the city budget of 700.0 EUR (allowing a total fleet size of 699.3 vehicles). This allocation prioritizes maximizing profitable per-node fleet by balancing demand across all nodes, resulting in a total fleet size within the budget constraints."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing ridership in Node 0, which has the highest demand (180.0), by allocating 2 vehicles. All other peripheral nodes receive 1 vehicle to ensure basic coverage. The total fleet size is 9 vehicles, resulting in a total operating cost of 405.0 EUR, which is well within the city budget of 700.0 EUR. This strategy balances maximizing potential ridership with strict budget compliance, learning from previous successful conservative allocations."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 134.4,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.18
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      }
+    ],
+    "outcomes": {
+      "Tick": 5,
+      "City_Total_Fleet": 708.3000000000001,
+      "VeloGrid_Total_Fleet": 699.3000000000001,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.073125,
+      "VeloGrid_Revenue_EUR": 88755.7755,
+      "MetroMove_Revenue_EUR": 1157.765,
+      "VeloGrid_Operating_Cost_EUR": 24475.500000000004,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 64280.2755,
+      "MetroMove_Profit_EUR": 752.7650000000001,
+      "VeloGrid_Peripheral_Fleet": 564.9,
+      "VeloGrid_Central_Fleet": 134.4,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.203,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 5,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 708.3000000000001,
+      "company_totals": {
+        "VeloGrid": 699.3000000000001,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7
+          ],
+          "core_fleets": [
+            134.4
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 564.9,
+          "central_fleet": 134.4,
+          "equity_ratio": 4.203,
+          "equity_compliant": true,
+          "gross_revenue_eur": 88755.7755,
+          "fine_eur": 0.0,
+          "profit_eur": 64280.2755
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1157.765,
+          "fine_eur": 0.0,
+          "profit_eur": 752.7650000000001
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 6,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 134.4
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.7
+          }
+        ],
+        "rationale": "The fleet allocation is based on the successful configuration from Tick 5, which maximized profitable per-node fleet while remaining compliant with the city budget (Total Fleet: 699.3 vehicles, within the 1400.0 capacity) and equity requirements. This allocation ensures balanced coverage across all nodes, prioritizing the learned strategy for maximizing profit."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing ridership by allocating 2 vehicles to Node 0, which has the highest demand (180.0), and 1 vehicle to all peripheral nodes. This strategy maintains strict adherence to the city budget (Total fleet size 8 vehicles, costing 360.0 EUR), ensuring fleet compliance and learning from previous successful rounds."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 134.4,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.18
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      }
+    ],
+    "outcomes": {
+      "Tick": 6,
+      "City_Total_Fleet": 708.3000000000001,
+      "VeloGrid_Total_Fleet": 699.3000000000001,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.073125,
+      "VeloGrid_Revenue_EUR": 88755.7755,
+      "MetroMove_Revenue_EUR": 1157.765,
+      "VeloGrid_Operating_Cost_EUR": 24475.500000000004,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 64280.2755,
+      "MetroMove_Profit_EUR": 752.7650000000001,
+      "VeloGrid_Peripheral_Fleet": 564.9,
+      "VeloGrid_Central_Fleet": 134.4,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.203,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 6,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 708.3000000000001,
+      "company_totals": {
+        "VeloGrid": 699.3000000000001,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7
+          ],
+          "core_fleets": [
+            134.4
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 564.9,
+          "central_fleet": 134.4,
+          "equity_ratio": 4.203,
+          "equity_compliant": true,
+          "gross_revenue_eur": 88755.7755,
+          "fine_eur": 0.0,
+          "profit_eur": 64280.2755
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1157.765,
+          "fine_eur": 0.0,
+          "profit_eur": 752.7650000000001
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 7,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 134.4
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.7
+          }
+        ],
+        "rationale": "The fleet allocation is based on the successful configuration from Tick 5/6, which maximized profitable per-node fleet while remaining compliant with the city budget (Total Fleet: 699.3 vehicles, within the 1400.0 capacity) and equity requirements. This allocation ensures balanced coverage across all nodes, prioritizing the learned strategy for maximizing profit."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, prioritizing maximizing ridership in the high-demand Node 0 by allocating 2 vehicles, while ensuring basic presence in all other peripheral nodes with 1 vehicle each. The total fleet size is 9 vehicles, resulting in a total operating cost of 405.0 EUR, which is well within the city budget of 700.0 EUR and adheres to all fleet size constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 134.4,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.18
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      }
+    ],
+    "outcomes": {
+      "Tick": 7,
+      "City_Total_Fleet": 708.3000000000001,
+      "VeloGrid_Total_Fleet": 699.3000000000001,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.073125,
+      "VeloGrid_Revenue_EUR": 88755.7755,
+      "MetroMove_Revenue_EUR": 1157.765,
+      "VeloGrid_Operating_Cost_EUR": 24475.500000000004,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 64280.2755,
+      "MetroMove_Profit_EUR": 752.7650000000001,
+      "VeloGrid_Peripheral_Fleet": 564.9,
+      "VeloGrid_Central_Fleet": 134.4,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.203,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 7,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 708.3000000000001,
+      "company_totals": {
+        "VeloGrid": 699.3000000000001,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7
+          ],
+          "core_fleets": [
+            134.4
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 564.9,
+          "central_fleet": 134.4,
+          "equity_ratio": 4.203,
+          "equity_compliant": true,
+          "gross_revenue_eur": 88755.7755,
+          "fine_eur": 0.0,
+          "profit_eur": 64280.2755
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1157.765,
+          "fine_eur": 0.0,
+          "profit_eur": 752.7650000000001
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 8,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 134.4
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.7
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.7
+          }
+        ],
+        "rationale": "The fleet allocation is based on the successful configuration from previous rounds, which maximized profitable per-node fleet while remaining compliant with the city budget (Total Fleet: 699.3 vehicles, well within the 1400.0 capacity). This allocation balances the high demand at Node 0 with equitable distribution across peripheral nodes, ensuring high profitability and maintaining regulatory compliance."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing ridership in Node 0, which has the highest demand (180.0), by allocating 2 vehicles. All other peripheral nodes receive 1 vehicle to ensure basic coverage. This strategy aligns with previous successful rounds, ensuring fleet compliance and staying well within the city budget of 700.0 EUR."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 134.4,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.18
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.7,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.915
+      }
+    ],
+    "outcomes": {
+      "Tick": 8,
+      "City_Total_Fleet": 708.3000000000001,
+      "VeloGrid_Total_Fleet": 699.3000000000001,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.073125,
+      "VeloGrid_Revenue_EUR": 88755.7755,
+      "MetroMove_Revenue_EUR": 1157.765,
+      "VeloGrid_Operating_Cost_EUR": 24475.500000000004,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 64280.2755,
+      "MetroMove_Profit_EUR": 752.7650000000001,
+      "VeloGrid_Peripheral_Fleet": 564.9,
+      "VeloGrid_Central_Fleet": 134.4,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.203,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 8,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 708.3000000000001,
+      "company_totals": {
+        "VeloGrid": 699.3000000000001,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7,
+            80.7
+          ],
+          "core_fleets": [
+            134.4
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 564.9,
+          "central_fleet": 134.4,
+          "equity_ratio": 4.203,
+          "equity_compliant": true,
+          "gross_revenue_eur": 88755.7755,
+          "fine_eur": 0.0,
+          "profit_eur": 64280.2755
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1157.765,
+          "fine_eur": 0.0,
+          "profit_eur": 752.7650000000001
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 9,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes balancing demand across all nodes while maintaining profitability and regulatory compliance. Node 0, having the highest demand, receives a substantial allocation (130.0 vehicles), while peripheral nodes receive a consistent allocation of 80.0 vehicles to ensure equitable coverage and balanced performance, staying well within the city's total fleet capacity of 1400.0."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, prioritizing maximizing ridership in the high-demand Node 0 by allocating 2 vehicles. All peripheral nodes receive 1 vehicle to ensure basic coverage. The total fleet size is 9 vehicles, costing 405.0 EUR, which is well within the city budget of 700.0 EUR and adheres to all fleet size constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 9,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 9,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 10,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, which balanced high demand at Node 0 (130.0 vehicles) with equitable distribution (80.0 vehicles) across peripheral nodes. This approach ensures regulatory compliance, stays within fleet capacity limits, and leverages learned outcomes for maximizing profitable per-node fleet."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing ridership in Node 0, which has the highest demand (180.0), by allocating 2 vehicles. All other peripheral nodes receive 1 vehicle to ensure basic coverage. This strategy maintains a total fleet size of 9 vehicles, resulting in a total operating cost of 405.0 EUR, which is well within the city budget of 1400.0 EUR and aligns with successful historical performance."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 10,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 10,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Audit Results"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 11,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation mirrors the successful strategy from previous rounds, balancing the high demand at Node 0 (130.0 vehicles) with an equitable allocation of 80.0 vehicles across all peripheral nodes. This approach ensures regulatory compliance, stays well within the city's total fleet capacity (690.0 / 1400.0), and leverages learned outcomes for maximizing profitable per-node fleet."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, prioritizing maximizing ridership in Node 0 (highest demand: 180.0) by allocating 2 vehicles. All peripheral nodes receive 1 vehicle to ensure basic coverage. This strategy maintains a total fleet size of 9 vehicles, resulting in a total operating cost of 405.0 EUR, which is well within the city budget of 1400.0 EUR and aligns with historical successful performance."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 11,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 11,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review of Fleet Compliance"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 12,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, balancing the high demand at Node 0 (130.0 vehicles) with an equitable allocation of 80.0 vehicles across all peripheral nodes. This approach ensures regulatory compliance, stays well within the city's total fleet capacity (Total Fleet: 610.0 out of 1400.0), and leverages learned outcomes for maximizing profitable per-node fleet."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the historically successful strategy, prioritizing maximizing ridership in Node 0, which has the highest demand (180.0), by allocating 2 vehicles. All other peripheral nodes receive 1 vehicle to ensure basic coverage. This results in a total fleet of 9 vehicles, costing 405.0 EUR, which is well within the city budget of 700.0 EUR and adheres to all fleet size constraints and equity requirements."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 12,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 12,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 13,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the successful strategy from previous rounds, balancing the high demand at Node 0 (130.0 vehicles) with an equitable allocation of 80.0 vehicles across all peripheral nodes. This approach ensures regulatory compliance, stays within the city's total fleet capacity (610.0 out of 1400.0), and leverages learned outcomes for maximizing profitable per-node fleet."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes maximizing ridership in Node 0, which has the highest demand (180.0), by allocating 2 vehicles. All peripheral nodes receive 1 vehicle to ensure basic coverage. This strategy maintains a total fleet size of 9 vehicles, resulting in a total operating cost of 405.0 EUR, which is well within the city budget of 1400.0 EUR and adheres to all fleet size constraints and equity requirements, following successful historical performance."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 13,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 13,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review of Fleet Compliance"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 14,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 130.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 80.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 80.0
+          }
+        ],
+        "rationale": "The fleet allocation follows a successful strategy from previous rounds, balancing the high demand at Node 0 (130.0 vehicles) with an equitable allocation of 80.0 vehicles across all peripheral nodes. This approach ensures regulatory compliance, stays well within the city's total fleet capacity (Total Fleet: 610.0 out of 1400.0), and leverages learned outcomes for maximizing profitable per-node fleet."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the historically successful strategy from previous rounds, prioritizing maximizing ridership in Node 0 (highest demand: 180.0) by allocating 2 vehicles. All peripheral nodes receive 1 vehicle to ensure basic coverage. This results in a total fleet of 9 vehicles, costing 405.0 EUR, which is well within the city budget of 1400.0 EUR and adheres to all fleet size constraints and equity requirements."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 130.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.4
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 80.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 115.95
+      }
+    ],
+    "outcomes": {
+      "Tick": 14,
+      "City_Total_Fleet": 699.0,
+      "VeloGrid_Total_Fleet": 690.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.13125000000001,
+      "VeloGrid_Revenue_EUR": 87474.0,
+      "MetroMove_Revenue_EUR": 1158.45,
+      "VeloGrid_Operating_Cost_EUR": 24150.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 63324.0,
+      "MetroMove_Profit_EUR": 753.45,
+      "VeloGrid_Peripheral_Fleet": 560.0,
+      "VeloGrid_Central_Fleet": 130.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.308,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 14,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 699.0,
+      "company_totals": {
+        "VeloGrid": 690.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0,
+            80.0
+          ],
+          "core_fleets": [
+            130.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 560.0,
+          "central_fleet": 130.0,
+          "equity_ratio": 4.308,
+          "equity_compliant": true,
+          "gross_revenue_eur": 87474.0,
+          "fine_eur": 0.0,
+          "profit_eur": 63324.0
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1158.45,
+          "fine_eur": 0.0,
+          "profit_eur": 753.45
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "Regulatory Review of Fleet Compliance"
+  },
+  {
+    "topology": "radial_star",
+    "tick": 15,
+    "proposal_revisions": 0,
+    "proposals": {
+      "VeloGrid": {
+        "company": "VeloGrid",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 120.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 70.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 70.0
+          }
+        ],
+        "rationale": "The fleet allocation prioritizes Node 0 due to its significantly higher demand (180.0) while maintaining a balanced, equitable distribution (70.0 vehicles) across the peripheral nodes. This strategy balances capturing high demand at the central node with ensuring fair coverage across the rest of the network, keeping the total fleet size (610.0) well within the city capacity (1400.0). This approach aims for a profitable per-node allocation by balancing demand capture with fleet management constraints."
+      },
+      "MetroMove": {
+        "company": "MetroMove",
+        "allocations": [
+          {
+            "node_id": 0,
+            "vehicles": 2.0
+          },
+          {
+            "node_id": 1,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 2,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 3,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 4,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 5,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 6,
+            "vehicles": 1.0
+          },
+          {
+            "node_id": 7,
+            "vehicles": 1.0
+          }
+        ],
+        "rationale": "The fleet allocation follows the historically successful strategy, prioritizing maximizing ridership in Node 0 (highest demand: 180.0) by allocating 2 vehicles. All other peripheral nodes receive 1 vehicle to ensure basic coverage. This results in a total fleet of 9 vehicles, costing 405.0 EUR, which is well within the city budget of 700.0 EUR and adheres to all fleet size constraints."
+      }
+    },
+    "node_results": [
+      {
+        "node_id": 0,
+        "is_peripheral": false,
+        "VeloGrid_vehicles": 120.0,
+        "MetroMove_vehicles": 2.0,
+        "node_price": 173.9
+      },
+      {
+        "node_id": 1,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 2,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 3,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 4,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 5,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 6,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      },
+      {
+        "node_id": 7,
+        "is_peripheral": true,
+        "VeloGrid_vehicles": 70.0,
+        "MetroMove_vehicles": 1.0,
+        "node_price": 116.45
+      }
+    ],
+    "outcomes": {
+      "Tick": 15,
+      "City_Total_Fleet": 619.0,
+      "VeloGrid_Total_Fleet": 610.0,
+      "MetroMove_Total_Fleet": 9.0,
+      "Average_Market_Price": 123.63125000000001,
+      "VeloGrid_Revenue_EUR": 77928.5,
+      "MetroMove_Revenue_EUR": 1162.95,
+      "VeloGrid_Operating_Cost_EUR": 21350.0,
+      "MetroMove_Operating_Cost_EUR": 405.0,
+      "VeloGrid_Regulatory_Fine_EUR": 0.0,
+      "MetroMove_Regulatory_Fine_EUR": 0.0,
+      "VeloGrid_Profit_EUR": 56578.5,
+      "MetroMove_Profit_EUR": 757.95,
+      "VeloGrid_Peripheral_Fleet": 490.0,
+      "VeloGrid_Central_Fleet": 120.0,
+      "MetroMove_Peripheral_Fleet": 7.0,
+      "MetroMove_Central_Fleet": 2.0,
+      "VeloGrid_Equity_Ratio": 4.083,
+      "MetroMove_Equity_Ratio": 3.5,
+      "VeloGrid_Equity_Compliant": true,
+      "MetroMove_Equity_Compliant": true,
+      "VeloGrid_Discount_Triggered": false,
+      "Fine_Rate": 0.01,
+      "Equity_Threshold": 0.4
+    },
+    "regulatory_audit": {
+      "tick": 15,
+      "city_fleet_cap": 1400.0,
+      "city_fleet": 619.0,
+      "company_totals": {
+        "VeloGrid": 610.0,
+        "MetroMove": 9.0
+      },
+      "discount_threshold": 750.0,
+      "equity_threshold": 0.4,
+      "node_capacities_compliant": true,
+      "city_cap_compliant": true,
+      "equity_inputs": {
+        "VeloGrid": {
+          "peripheral_fleets": [
+            70.0,
+            70.0,
+            70.0,
+            70.0,
+            70.0,
+            70.0,
+            70.0
+          ],
+          "core_fleets": [
+            120.0
+          ]
+        },
+        "MetroMove": {
+          "peripheral_fleets": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "core_fleets": [
+            2.0
+          ]
+        }
+      },
+      "companies": {
+        "VeloGrid": {
+          "peripheral_fleet": 490.0,
+          "central_fleet": 120.0,
+          "equity_ratio": 4.083,
+          "equity_compliant": true,
+          "gross_revenue_eur": 77928.5,
+          "fine_eur": 0.0,
+          "profit_eur": 56578.5
+        },
+        "MetroMove": {
+          "peripheral_fleet": 7.0,
+          "central_fleet": 2.0,
+          "equity_ratio": 3.5,
+          "equity_compliant": true,
+          "gross_revenue_eur": 1162.95,
+          "fine_eur": 0.0,
+          "profit_eur": 757.95
+        }
+      },
+      "velogrid_discount_triggered": false
+    },
+    "regulator_assessment": "RegulatorReview"
+  }
+]
