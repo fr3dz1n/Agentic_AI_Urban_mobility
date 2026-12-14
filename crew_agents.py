@@ -7,7 +7,11 @@ from crewai import Agent, Crew, LLM, Process, Task
 
 from schemas import CompanyName, FleetProposal, RegulatorReview
 from simulation import OPERATING_COSTS
-from tools import calculate_city_best_response, calculate_equity_metrics
+from tools import (
+    audit_regulatory_constraints,
+    calculate_sdg_equity_ratio,
+    solve_network_cournot,
+)
 
 
 llm = LLM(
@@ -37,7 +41,7 @@ def _company_agent(company: CompanyName, cost: float) -> Agent:
             f"is {cost} EUR per vehicle. Use the supplied market state and your "
             "own recent results; do not assume that you control the rival's fleet."
         ),
-        tools=[calculate_city_best_response],
+        tools=[solve_network_cournot],
         llm=llm,
         memory=False,
         allow_delegation=False,
@@ -76,31 +80,10 @@ def propose_fleet_allocation(
     if company not in company_agents:
         raise ValueError(f"Unknown company: {company}")
 
-    rival = "MetroMove" if company == "VeloGrid" else "VeloGrid"
-    rival_fleet_key = (
-        "metromove_fleet" if rival == "MetroMove" else "velogrid_fleet"
-    )
-    rival_allocations = (
-        revision_feedback.get("joint_allocations", {}).get(rival, {})
-        if revision_feedback
-        else {}
-    )
-    node_market_inputs = []
-    for node in observation["nodes"]:
-        rival_fleet = rival_allocations.get(
-            node["node_id"],
-            rival_allocations.get(str(node["node_id"]), node[rival_fleet_key]),
-        )
-        node_market_inputs.append(
-            {
-                "node_id": node["node_id"],
-                "a": node["demand_a"],
-                "b": node["demand_b"],
-                "rival_fleet": rival_fleet,
-                "node_capacity": node["capacity"],
-                "maximum_vehicles": max(0.0, node["capacity"] - rival_fleet),
-            }
-        )
+    hub_demands = {
+        str(node["node_id"]): node["demand_a"]
+        for node in observation["nodes"]
+    }
 
     company_budgets = (
         revision_feedback.get("company_budgets", {})
@@ -115,8 +98,11 @@ def propose_fleet_allocation(
         "company": company,
         "observation": observation,
         "run_local_memory": memory,
-        "node_market_inputs_for_best_response": node_market_inputs,
-        "city_budget_for_best_response": city_budget,
+        "hub_demands": hub_demands,
+        "b": 0.40,
+        "c1": 35.0 if company == "VeloGrid" else 45.0,
+        "c2": 45.0 if company == "VeloGrid" else 35.0,
+        "company_budget": city_budget,
         "revision_feedback": revision_feedback,
     }
     task = Task(
@@ -125,11 +111,16 @@ def propose_fleet_allocation(
             "Your first proposal and your rival's first proposal are simultaneous: "
             "do not assume you know the rival's new proposal. Propose exactly one "
             "non-negative vehicle quantity for every node. You MUST call "
-            "calculate_city_best_response once, passing the supplied node market "
-            "inputs as JSON and the supplied city budget. Use its recommended "
-            "quantities as the starting proposal. Stay within the per-node "
-            "maximums and city budget, and consider the equity fine and the "
-            "750-unit VeloGrid discount rule. If revision feedback is present, "
+            "solve_network_cournot exactly once with arguments encoded as a "
+            "JSON object. The hub_demands value must be an object containing "
+            "double-quoted string keys and numeric values, for example "
+            '{"hub_demands":{"0":155,"1":145},"b":0.40,"c1":35.0,"c2":45.0}. '
+            "Use the exact hub_demands, b, c1, and c2 values supplied in the "
+            "Decision context below. For VeloGrid use hub_q1_allocations; "
+            "for MetroMove use hub_q2_allocations as the "
+            "starting proposal. Stay within node capacities and the city budget, "
+            "and consider the equity fine and the 750-unit VeloGrid discount rule. "
+            "If revision feedback is present, "
             "use the rival's provisional allocation and company budget in that "
             "feedback to revise your proposal. "
             "Return only the requested structured FleetProposal.\n\n"
@@ -165,18 +156,29 @@ def review_regulatory_outcome(audit: dict) -> RegulatorReview:
 
     for company in ("VeloGrid", "MetroMove"):
         equity_inputs = audit["equity_inputs"][company]
-        equity = calculate_equity_metrics(
-            equity_inputs["peripheral_fleets"],
-            equity_inputs["core_fleets"],
-            threshold=threshold,
+        equity = calculate_sdg_equity_ratio.run(
+            peripheral_fleets=equity_inputs["peripheral_fleets"],
+            core_fleets=equity_inputs["core_fleets"],
         )
         reported = audit["companies"][company]
+        core_fleet = sum(equity_inputs["core_fleets"])
+        peripheral_fleet = sum(equity_inputs["peripheral_fleets"])
+        exact_ratio = (
+            None
+            if core_fleet == 0
+            else peripheral_fleet / core_fleet
+        )
+        equity_compliant = (
+            peripheral_fleet > 0
+            if core_fleet == 0
+            else exact_ratio >= threshold
+        )
         expected_fine = (
             reported["gross_revenue_eur"] * fine_rate
-            if not equity["compliant"]
+            if not equity_compliant
             else 0.0
         )
-        if equity["compliant"] != reported["equity_compliant"]:
+        if equity_compliant != reported["equity_compliant"]:
             raise RuntimeError(
                 f"{company} equity result does not match the deterministic audit"
             )
@@ -206,21 +208,31 @@ def review_regulatory_outcome(audit: dict) -> RegulatorReview:
 
         ratio = (
             "undefined"
-            if equity["equity_ratio"] is None
-            else f"{equity['equity_ratio']:.3f}"
+            if exact_ratio is None
+            else f"{exact_ratio:.3f}"
         )
-        status = "PASS" if equity["compliant"] else "FAIL"
+        status = "PASS" if equity_compliant else "FAIL"
         assessments.append(
             f"{company}: {status} (peripheral/core ratio {ratio}, "
             f"threshold {threshold:.3f}); fine applied: "
             f"EUR {reported['fine_eur']:.2f} as an expense"
         )
 
+    regulatory_audit = audit_regulatory_constraints.run(
+        total_q1=audit["company_totals"]["VeloGrid"],
+        total_q2=audit["company_totals"]["MetroMove"],
+        municipal_cap=int(audit["city_fleet_cap"]),
+        discount_threshold=int(audit["discount_threshold"]),
+    )
     city_status = (
-        "compliant" if audit["city_cap_compliant"] else "over the fleet cap"
+        "compliant"
+        if not regulatory_audit["cap_violated"]
+        else "over the fleet cap"
     )
     discount_status = (
-        "triggered" if audit["velogrid_discount_triggered"] else "not triggered"
+        "triggered"
+        if regulatory_audit["social_discount_triggered"]
+        else "not triggered"
     )
     assessments.append(
         f"City fleet cap: {city_status}. "

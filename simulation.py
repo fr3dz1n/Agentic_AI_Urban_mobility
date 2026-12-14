@@ -3,7 +3,7 @@ import math
 
 import mesa
 from network_topology import build_transit_network
-from tools import calculate_equity_metrics
+from tools import audit_regulatory_constraints, calculate_sdg_equity_ratio
 
 
 INITIAL_FLEET: float = 60.0
@@ -250,6 +250,12 @@ class UrbanMobilityModel(mesa.Model):
 
     def get_regulatory_report(self) -> dict:
         """Expose the deterministic audit facts for the municipal LLM reviewer."""
+        regulatory_audit = audit_regulatory_constraints.run(
+            total_q1=self.market_results["VeloGrid_Total_Fleet"],
+            total_q2=self.market_results["MetroMove_Total_Fleet"],
+            municipal_cap=int(self.city_fleet_cap),
+            discount_threshold=int(VELOGRID_DISCOUNT_THRESHOLD),
+        )
         return {
             "tick": self.tick,
             "city_fleet_cap": self.city_fleet_cap,
@@ -262,7 +268,7 @@ class UrbanMobilityModel(mesa.Model):
             "equity_threshold": self.equity_threshold,
             "fine_rate": self.fine_rate,
             "node_capacities_compliant": True,
-            "city_cap_compliant": True,
+            "city_cap_compliant": not regulatory_audit["cap_violated"],
             "equity_inputs": {
                 company: {
                     "peripheral_fleets": [
@@ -303,8 +309,8 @@ class UrbanMobilityModel(mesa.Model):
                 }
                 for company in ("VeloGrid", "MetroMove")
             },
-            "velogrid_discount_triggered": self.market_results[
-                "VeloGrid_Discount_Triggered"
+            "velogrid_discount_triggered": regulatory_audit[
+                "social_discount_triggered"
             ],
         }
 
@@ -319,16 +325,42 @@ class UrbanMobilityModel(mesa.Model):
             for agent in self.agents
             if not agent.is_peripheral
         ]
-        return calculate_equity_metrics(
-            peripheral,
-            central,
-            threshold=self.equity_threshold,
+        result = calculate_sdg_equity_ratio.run(
+            peripheral_fleets=peripheral,
+            core_fleets=central,
         )
+        peripheral_total = sum(peripheral)
+        core_total = sum(central)
+        compliant = result["equity_ratio"] >= self.equity_threshold
+        if core_total == 0:
+            exact_ratio = None
+            compliant = peripheral_total > 0
+        else:
+            exact_ratio = round(peripheral_total / core_total, 3)
+            compliant = (peripheral_total / core_total) >= self.equity_threshold
+        return {
+            "peripheral_fleet": peripheral_total,
+            "core_fleet": core_total,
+            "equity_ratio": exact_ratio,
+            "threshold": self.equity_threshold,
+            "compliant": compliant,
+            "status": (
+                "PASS: Equity target met"
+                if compliant
+                else "FAIL: Equity target missed"
+            ),
+        }
 
     def _collect_market_results(self):
         velogrid_total = sum(agent.q_velogrid for agent in self.agents)
         metromove_total = sum(agent.q_metromove for agent in self.agents)
-        discount_triggered = velogrid_total > VELOGRID_DISCOUNT_THRESHOLD
+        regulatory_audit = audit_regulatory_constraints.run(
+            total_q1=velogrid_total,
+            total_q2=metromove_total,
+            municipal_cap=int(self.city_fleet_cap),
+            discount_threshold=int(VELOGRID_DISCOUNT_THRESHOLD),
+        )
+        discount_triggered = regulatory_audit["social_discount_triggered"]
 
         market_revenue_vg = sum(
             agent.price * agent.q_velogrid for agent in self.agents

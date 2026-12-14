@@ -11,9 +11,9 @@ from run_experiments import run_agentic_simulation, run_topology_comparison
 from schemas import FleetProposal, NodeAllocation, RegulatorReview
 from simulation import UrbanMobilityModel
 from tools import (
-    calculate_best_response_quantity,
-    calculate_city_best_response,
-    calculate_equity_metrics,
+    calculate_sdg_equity_ratio,
+    solve_network_cournot,
+    solve_node_cournot,
 )
 
 
@@ -72,36 +72,27 @@ class AgenticSimulationTests(unittest.TestCase):
         ):
             self.assertTrue(_tracing_enabled())
 
-    def test_best_response_respects_available_node_capacity(self):
-        quantity = calculate_best_response_quantity(
+    def test_node_cournot_returns_asymmetric_equilibrium(self):
+        result = solve_node_cournot.run(
             a=150,
             b=0.05,
-            rival_fleet=100,
-            marginal_cost=35,
-            node_capacity=150,
+            c1=35,
+            c2=45,
         )
 
-        self.assertEqual(quantity, 50)
+        self.assertEqual(result["q1_optimal"], 833.3)
+        self.assertEqual(result["q2_optimal"], 633.3)
 
-    def test_batch_best_response_respects_city_budget(self):
-        nodes = [
-            {
-                "node_id": node,
-                "a": 150,
-                "b": 0.05,
-                "rival_fleet": 60,
-                "node_capacity": 150,
-            }
-            for node in range(8)
-        ]
-        result = calculate_city_best_response.run(
-            nodes_json=json.dumps(nodes),
-            marginal_cost=35,
-            city_budget=700,
+    def test_network_cournot_returns_all_hub_allocations(self):
+        result = solve_network_cournot.run(
+            hub_demands={str(node): 150 for node in range(8)},
+            b=0.05,
+            c1=35,
+            c2=45,
         )
 
-        self.assertLessEqual(result["recommended_total"], 700)
-        self.assertEqual(len(result["recommendations"]), 8)
+        self.assertEqual(len(result["hub_q1_allocations"]), 8)
+        self.assertEqual(len(result["hub_q2_allocations"]), 8)
 
     def test_initial_observation_includes_price_for_initial_fleets(self):
         observation = self.model.get_observation()
@@ -111,10 +102,13 @@ class AgenticSimulationTests(unittest.TestCase):
         )
 
     def test_equity_ratio_uses_fleet_totals_and_exact_threshold(self):
-        equity = calculate_equity_metrics([0.3999], [1.0], threshold=0.4)
+        equity = calculate_sdg_equity_ratio.run(
+            peripheral_fleets=[0.3999],
+            core_fleets=[1.0],
+        )
 
         self.assertEqual(equity["equity_ratio"], 0.4)
-        self.assertFalse(equity["compliant"])
+        self.assertFalse(equity["guardrail_breached"])
 
     def test_joint_capacity_validation_rejects_overfull_node_and_city(self):
         violations = self.model.validate_fleet_allocations(
