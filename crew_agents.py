@@ -112,8 +112,9 @@ def propose_fleet_allocation(
             "do not assume you know the rival's new proposal. Propose exactly one "
             "non-negative vehicle quantity for every node. You MUST call "
             "solve_network_cournot exactly once with arguments encoded as a "
-            "JSON object. The hub_demands value must be an object containing "
-            "double-quoted string keys and numeric values, for example "
+            "valid JSON object. Do not use Python dictionary syntax or "
+            "single-quoted keys. The hub_demands value must be an object "
+            "containing double-quoted string keys and numeric values, for example "
             '{"hub_demands":{"0":155,"1":145},"b":0.40,"c1":35.0,"c2":45.0}. '
             "Use the exact hub_demands, b, c1, and c2 values supplied in the "
             "Decision context below. For VeloGrid use hub_q1_allocations; "

@@ -94,6 +94,21 @@ class AgenticSimulationTests(unittest.TestCase):
         self.assertEqual(len(result["hub_q1_allocations"]), 8)
         self.assertEqual(len(result["hub_q2_allocations"]), 8)
 
+    def test_network_cournot_tool_description_has_valid_json_example(self):
+        lines = [
+            line.strip() for line in solve_network_cournot.description.splitlines()
+        ]
+        marker = "Example arguments (valid JSON):"
+        example_index = next(i for i, line in enumerate(lines) if marker in line)
+        example = lines[example_index].partition(marker)[2].strip()
+        if not example:
+            example = lines[example_index + 1]
+        arguments = json.loads(example)
+        self.assertEqual(
+            set(arguments["hub_demands"]),
+            {str(node) for node in range(8)},
+        )
+
     def test_initial_observation_includes_price_for_initial_fleets(self):
         observation = self.model.get_observation()
 
