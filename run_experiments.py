@@ -1,212 +1,457 @@
-"""
-run_experiments.py: Full Experimental Suite & Visualization Pipeline (Cloud Free-Tier Edition)
-- Pre-flight .env cloud API key & rate-limit check
-- Multi-period simulation (T=15 ticks) with Profit, Consumer Surplus & Equity tracking
-- Topology Sensitivity Sweep (small_world vs radial_star)
-- Coupled Mesa + CrewAI Strategic Rebalancing Checkpoint (with chat logs)
-- N=3 Agentic Optimization Consistency Protocol with free-tier cooldowns
-"""
-import os
-import time
+"""Run per-tick, LLM-driven competition for both city topologies."""
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Callable
+
 import matplotlib.pyplot as plt
-from dotenv import load_dotenv
+import networkx as nx
+from matplotlib.lines import Line2D
+
+from crew_agents import propose_fleet_allocation, review_regulatory_outcome
+from schemas import CompanyName, FleetProposal, RegulatorReview
 from simulation import UrbanMobilityModel
-from llm_config import get_max_rpm
-from agent_logger import run_logged_optimization
 
-load_dotenv(override=True)
-
-
-def verify_llm_config() -> bool:
-    """Quick pre-flight check so we fail fast if .env is missing LLM_MODEL or LLM_API_KEY."""
-    model = os.getenv("LLM_MODEL", "").strip()
-    api_key = os.getenv("LLM_API_KEY", "").strip()
-    max_rpm = get_max_rpm()
-    cooldown = int(os.getenv("TRIAL_COOLDOWN_SEC", "15"))
-
-    if not model:
-        print("[ERROR] LLM_MODEL is not set in .env.")
-        return False
-    if not api_key or "paste-your" in api_key.lower():
-        print("[ERROR] LLM_API_KEY is missing or still a placeholder in .env.")
-        return False
-
-    print(f"[OK] Cloud LLM configured: model={model} | max_rpm={max_rpm} | cooldown={cooldown}s")
-    return True
+OUTPUT_DIR = (
+    Path(__file__).resolve().parent / "results" / "agentic_competition"
+)
+MEMORY_WINDOW = 5
+MAX_PROPOSAL_REVISIONS = 2
+TOPOLOGIES = ("small_world", "radial_star")
+DEFAULT_TICKS = 10
 
 
-def run_topology_comparison(ticks: int = 15):
-    """Simulates market dynamics on Small-World vs. Radial/Star graphs."""
-    print("=" * 60)
-    print(f"1. RUNNING TOPOLOGY SENSITIVITY SWEEP (T={ticks} ticks)")
-    print("=" * 60)
+ProposalFunction = Callable[
+    [CompanyName, dict, list[dict], dict | None],
+    FleetProposal,
+]
+RegulatorFunction = Callable[[dict], RegulatorReview]
 
-    print("-> Running Small-World (Watts-Strogatz) simulation...")
-    model_sw = UrbanMobilityModel(topology_type="small_world", seed=42)
-    for _ in range(ticks):
-        model_sw.step()
-    df_sw = model_sw.datacollector.get_model_vars_dataframe()
 
-    print("-> Running Radial/Star simulation...")
-    model_star = UrbanMobilityModel(topology_type="radial_star", seed=42)
-    for _ in range(ticks):
-        model_star.step()
-    df_star = model_star.datacollector.get_model_vars_dataframe()
+def save_topology_plot(
+    graph: nx.Graph,
+    topology: str,
+    output_dir: Path,
+    seed: int = 42,
+):
+    """Save a labeled diagram of a transit network."""
+    positions = nx.spring_layout(graph, seed=seed)
+    node_colors = [
+        "#8ecae6" if graph.nodes[node]["is_peripheral"] else "#fb8500"
+        for node in graph.nodes
+    ]
+    labels = {
+        node: f"Hub {node}\n{'Peripheral' if graph.nodes[node]['is_peripheral'] else 'Core'}"
+        for node in graph.nodes
+    }
 
-    print("\nFINAL TICK SUMMARY:")
-    for label, df in [("Small-World", df_sw), ("Radial/Star", df_star)]:
-        last = df.iloc[-1]
-        print(
-            f"  {label:12s} | VG Profit: {last['Total_Profit_VG']:8.1f} EUR | "
-            f"Consumer Surplus: {last['Total_Consumer_Surplus']:8.1f} EUR | "
-            f"Coverage: {last['Service_Coverage']*100:5.1f}% | "
-            f"Equity Ratio: {last['Peripheral_Equity_Ratio']:.3f}"
-        )
-
-    print("\n-> Generating comparison plots (3x2 grid)...")
-    fig, axes = plt.subplots(3, 2, figsize=(14, 14))
-    fig.suptitle(
-        "Urban Micro-Mobility Simulation: Small-World vs. Radial Topologies",
-        fontsize=16,
+    fig, axis = plt.subplots(figsize=(9, 7))
+    nx.draw_networkx_edges(graph, positions, ax=axis, edge_color="#8a8a8a", width=1.5)
+    nx.draw_networkx_nodes(
+        graph,
+        positions,
+        ax=axis,
+        node_color=node_colors,
+        node_size=1500,
+        edgecolors="#333333",
+        linewidths=1,
     )
-
-    axes[0, 0].plot(df_sw.index, df_sw["Total_VeloGrid_Fleet"], label="Small-World", color="#1f77b4", lw=2)
-    axes[0, 0].plot(df_star.index, df_star["Total_VeloGrid_Fleet"], label="Radial/Star", color="#ff7f0e", lw=2, linestyle="--")
-    axes[0, 0].set_title("VeloGrid Fleet Dynamics Over Time")
-    axes[0, 0].set_ylabel("Total Units Deployed")
-    axes[0, 0].grid(True, alpha=0.3)
-    axes[0, 0].legend()
-
-    axes[0, 1].plot(df_sw.index, df_sw["Average_Price"], label="Small-World", color="#2ca02c", lw=2)
-    axes[0, 1].plot(df_star.index, df_star["Average_Price"], label="Radial/Star", color="#d62728", lw=2, linestyle="--")
-    axes[0, 1].set_title("Average Fare / Price Trajectory (EUR)")
-    axes[0, 1].set_ylabel("Price (EUR)")
-    axes[0, 1].grid(True, alpha=0.3)
-    axes[0, 1].legend()
-
-    axes[1, 0].plot(df_sw.index, df_sw["Mean_Satisfaction_VG"], label="Small-World", color="#9467bd", lw=2)
-    axes[1, 0].plot(df_star.index, df_star["Mean_Satisfaction_VG"], label="Radial/Star", color="#8c564b", lw=2, linestyle="--")
-    axes[1, 0].set_title("Commuter Brand Satisfaction (VeloGrid)")
-    axes[1, 0].set_ylabel("Satisfaction Index (0.0 to 1.0)")
-    axes[1, 0].grid(True, alpha=0.3)
-    axes[1, 0].legend()
-
-    axes[1, 1].plot(df_sw.index, df_sw["Total_Stockouts"], label="Small-World", color="#e377c2", lw=2)
-    axes[1, 1].plot(df_star.index, df_star["Total_Stockouts"], label="Radial/Star", color="#7f7f7f", lw=2, linestyle="--")
-    axes[1, 1].set_title("Cumulative Stockout Friction Events")
-    axes[1, 1].set_ylabel("Total Stockout Events")
-    axes[1, 1].grid(True, alpha=0.3)
-    axes[1, 1].legend()
-
-    axes[2, 0].plot(df_sw.index, df_sw["Total_Profit_VG"], label="Small-World", color="#17becf", lw=2)
-    axes[2, 0].plot(df_star.index, df_star["Total_Profit_VG"], label="Radial/Star", color="#bcbd22", lw=2, linestyle="--")
-    axes[2, 0].set_title("VeloGrid Total Profit Trajectory (EUR)")
-    axes[2, 0].set_xlabel("Simulation Round (Tick)")
-    axes[2, 0].set_ylabel("Profit (EUR)")
-    axes[2, 0].grid(True, alpha=0.3)
-    axes[2, 0].legend()
-
-    axes[2, 1].plot(df_sw.index, df_sw["Total_Consumer_Surplus"], label="Small-World CS", color="#1f77b4", lw=2)
-    axes[2, 1].plot(df_star.index, df_star["Total_Consumer_Surplus"], label="Radial/Star CS", color="#ff7f0e", lw=2, linestyle="--")
-    axes[2, 1].set_title("Total Consumer Surplus (EUR)")
-    axes[2, 1].set_xlabel("Simulation Round (Tick)")
-    axes[2, 1].set_ylabel("Consumer Surplus (EUR)")
-    axes[2, 1].grid(True, alpha=0.3)
-    axes[2, 1].legend()
-
-    plt.tight_layout(rect=[0, 0.03, 1, 0.96])
-    output_path = "experiment_results.png"
-    plt.savefig(output_path, dpi=300)
-    print(f"Plots saved successfully to: {output_path}\n")
+    nx.draw_networkx_labels(graph, positions, labels=labels, ax=axis, font_size=9)
+    axis.legend(
+        handles=[
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="w",
+                label="Core hub",
+                markerfacecolor="#fb8500",
+                markeredgecolor="#333333",
+                markersize=11,
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="w",
+                label="Peripheral hub",
+                markerfacecolor="#8ecae6",
+                markeredgecolor="#333333",
+                markersize=11,
+            ),
+        ],
+        loc="upper right",
+    )
+    axis.set_title(f"Transit Network: {topology.replace('_', ' ').title()}")
+    axis.axis("off")
+    fig.tight_layout()
+    output_path = output_dir / f"{topology}_network.png"
+    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Network diagram saved to: {output_path}")
 
 
-def run_coupled_agentic_simulation(topology_type: str = "radial_star", checkpoint_tick: int = 8, total_ticks: int = 15):
-    """Runs Mesa, invokes the 4-Agent Crew at checkpoint_tick, logs chats, and applies the SDG rebalance."""
-    print("=" * 60)
-    print(f"2. COUPLED MESA + CREWAI REBALANCE ({topology_type}, checkpoint tick={checkpoint_tick})")
-    print("=" * 60)
-
-    model = UrbanMobilityModel(topology_type=topology_type, seed=42)
-    for _ in range(checkpoint_tick):
-        model.step()
-
-    pre_equity = model.datacollector.get_model_vars_dataframe().iloc[-1]["Peripheral_Equity_Ratio"]
-    dossier = model.get_network_dossier()
-    print(f"-> Tick {checkpoint_tick} Pre-Rebalance Equity Ratio: {pre_equity:.3f}")
-    print(f"-> Invoking 4-Agent Crew ({os.getenv('LLM_MODEL')}) on live Mesa state...")
-
-    result, _, _ = run_logged_optimization(dossier, run_name=f"coupled_{topology_type}_tick{checkpoint_tick}")
-    plan = result.pydantic
-    if plan and plan.final_hub_q1_allocations:
-        alloc_map = {
-            int(k): float(v)
-            for k, v in plan.final_hub_q1_allocations.items()
-            if str(k).isdigit()
+def _proposal_allocations(proposals: dict[CompanyName, FleetProposal]) -> dict:
+    return {
+        company: {
+            allocation.node_id: allocation.vehicles
+            for allocation in proposal.allocations
         }
-        model.apply_agentic_rebalance(alloc_map)
-        print(f"-> Applied CrewAI rebalance (SDG guardrail applied={plan.sdg_guardrail_applied}): {alloc_map}")
-    else:
-        print("-> Warning: Crew did not return structured ExecutiveDeploymentPlan; skipping rebalance.")
-
-    for _ in range(total_ticks - checkpoint_tick):
-        model.step()
-
-    post_df = model.datacollector.get_model_vars_dataframe()
-    post_equity = post_df.iloc[-1]["Peripheral_Equity_Ratio"]
-    print(f"-> Tick {total_ticks} Post-Rebalance Equity Ratio: {post_equity:.3f}\n")
+        for company, proposal in proposals.items()
+    }
 
 
-def run_consistency_trials(trials: int | None = None, cooldown_sec: int | None = None):
-    """Executes N agentic workflow consistency runs with free-tier cooldown pauses."""
-    if trials is None:
-        trials = int(os.getenv("CONSISTENCY_TRIALS", "3"))
-    if cooldown_sec is None:
-        cooldown_sec = int(os.getenv("TRIAL_COOLDOWN_SEC", "15"))
+def run_agentic_simulation(
+    model: UrbanMobilityModel,
+    ticks: int,
+    proposal_fn: ProposalFunction | None = None,
+    regulator_fn: RegulatorFunction | None = None,
+    max_revisions: int = MAX_PROPOSAL_REVISIONS,
+    on_tick: Callable[[dict], None] | None = None,
+) -> list[dict]:
+    """Run the company decision and municipal review loop for one topology."""
+    if ticks <= 0:
+        raise ValueError("ticks must be positive")
+    if max_revisions < 0:
+        raise ValueError("max_revisions cannot be negative")
 
-    print("=" * 60)
-    print(f"3. RUNNING AGENTIC CONSISTENCY PROTOCOL (N={trials} runs, cooldown={cooldown_sec}s)")
-    print("=" * 60)
-    sample_network_state = (
-        "NETWORK DOSSIER:\n"
-        "- Hub 0 (Core): Betweenness=0.45, Capacity=250, demand_a=155 EUR, node_b=0.40\n"
-        "- Hub 1 (Core): Betweenness=0.35, Capacity=250, demand_a=145 EUR, node_b=0.40\n"
-        "- Hub 2 to Hub 7 (Peripheral): Betweenness<=0.08, Capacity=150, demand_a=122 EUR, node_b=0.40\n"
-        "GOVERNANCE & SDG TARGET: Maintain Peripheral Equity Ratio >= 0.40, total fleet <= 1400, and VeloGrid fleet <= 750."
-    )
+    make_proposal = proposal_fn or propose_fleet_allocation
+    review_regulation = regulator_fn or review_regulatory_outcome
+    companies: tuple[CompanyName, CompanyName] = ("VeloGrid", "MetroMove")
+    memories: dict[CompanyName, list[dict]] = {
+        company: [] for company in companies
+    }
+    records: list[dict] = []
 
-    results = []
-    for i in range(1, trials + 1):
-        print(f"\n[Trial #{i}/{trials}] Invoking 4-Agent Crew ({os.getenv('LLM_MODEL')})...")
-        try:
-            output, _, _ = run_logged_optimization(sample_network_state, run_name=f"consistency_trial_{i}")
-            pydantic_ok = output.pydantic is not None
-            preview = (
-                output.pydantic.board_memo[:160].replace("\n", " ")
-                if pydantic_ok
-                else str(output).strip()[:160].replace("\n", " ")
+    for _ in range(ticks):
+        observation = model.get_observation()
+        proposals = {
+            company: make_proposal(company, observation, memories[company], None)
+            for company in companies
+        }
+
+        revisions_used = 0
+        for revision in range(max_revisions + 1):
+            allocations = _proposal_allocations(proposals)
+            violations = model.validate_fleet_allocations(allocations)
+            if not violations:
+                break
+            if revision == max_revisions:
+                raise RuntimeError(
+                    f"Fleet proposals remain infeasible at tick {model.tick + 1} "
+                    f"after {max_revisions} revisions: {'; '.join(violations)}. "
+                    f"Last proposals: {json.dumps(allocations, sort_keys=True)}"
+                )
+
+            revisions_used = revision + 1
+            print(
+                f"Tick {model.tick + 1}: requesting joint proposal revision "
+                f"{revisions_used}/{max_revisions}: {'; '.join(violations)}"
             )
-            results.append({"trial": i, "status": "SUCCESS", "pydantic_valid": pydantic_ok})
-            print(f"Trial #{i} SUCCESS (Pydantic valid={pydantic_ok}). Excerpt: {preview}...")
-        except Exception as e:
-            results.append({"trial": i, "status": "FAILED", "pydantic_valid": False, "error": str(e)})
-            print(f"Trial #{i} FAILED with error: {e}")
+            proposed_totals = {
+                company: sum(company_allocations.values())
+                for company, company_allocations in allocations.items()
+            }
+            combined_proposed_total = sum(proposed_totals.values())
+            company_budgets = {
+                company: (
+                    model.city_fleet_cap / len(companies)
+                    if combined_proposed_total == 0
+                    else model.city_fleet_cap
+                    * proposed_totals[company]
+                    / combined_proposed_total
+                )
+                for company in companies
+            }
+            feedback = {
+                "violations": violations,
+                "joint_allocations": allocations,
+                "company_budgets": company_budgets,
+            }
+            proposals = {
+                company: make_proposal(
+                    company,
+                    observation,
+                    memories[company],
+                    feedback,
+                )
+                for company in companies
+            }
 
-        if i < trials and cooldown_sec > 0:
-            print(f"-> Cooling down {cooldown_sec}s to respect cloud free-tier RPM limits...")
-            time.sleep(cooldown_sec)
+        model.apply_fleet_allocations(_proposal_allocations(proposals))
+        model.step()
+        audit = model.get_regulatory_report()
+        regulator_review = review_regulation(audit)
 
-    print("\nCONSISTENCY SUMMARY:")
-    for r in results:
-        print(f"  Trial {r['trial']}: {r['status']} | Pydantic Valid: {r['pydantic_valid']}")
+        record = {
+            "topology": model.topology_type,
+            "tick": model.tick,
+            "proposal_revisions": revisions_used,
+            "proposals": {
+                company: proposal.model_dump(mode="json")
+                for company, proposal in proposals.items()
+            },
+            "node_results": [
+                {
+                    "node_id": agent.node_id,
+                    "is_peripheral": agent.is_peripheral,
+                    "VeloGrid_vehicles": agent.q_velogrid,
+                    "MetroMove_vehicles": agent.q_metromove,
+                    "node_price": agent.price,
+                }
+                for agent in sorted(model.agents, key=lambda item: item.node_id)
+            ],
+            "outcomes": model.market_results,
+            "regulatory_audit": audit,
+            "regulator_assessment": regulator_review.assessment,
+        }
+        records.append(record)
+
+        for company in companies:
+            company_metrics = {
+                key: value
+                for key, value in model.market_results.items()
+                if key.startswith(f"{company}_")
+            }
+            memories[company].append(
+                {
+                    "tick": model.tick,
+                    "proposal": proposals[company].model_dump(mode="json"),
+                    "outcomes": company_metrics,
+                    "regulator_assessment": regulator_review.assessment,
+                }
+            )
+            memories[company] = memories[company][-MEMORY_WINDOW:]
+
+        if on_tick:
+            on_tick(record)
+    return records
+
+
+def _write_json(path: Path, records: list[dict]):
+    with path.open("w", encoding="utf-8") as json_file:
+        json.dump(records, json_file, indent=2, ensure_ascii=False, allow_nan=False)
+        json_file.write("\n")
+
+
+def _save_metrics(
+    frames: dict[str, object],
+    records: list[dict],
+    output_path: Path,
+):
+    first_frame = next(iter(frames.values()))
+    fieldnames = [
+        "topology",
+        "tick",
+        "node_id",
+        "is_peripheral",
+        "VeloGrid_vehicles",
+        "MetroMove_vehicles",
+        "node_price",
+        *first_frame.columns,
+    ]
+    records_by_tick = {
+        (record["topology"], record["tick"]): record for record in records
+    }
+    with output_path.open("w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
+        writer.writeheader()
+        for topology, frame in frames.items():
+            for _, row in frame.iterrows():
+                tick = int(row["Tick"])
+                record = records_by_tick[(topology, tick)]
+                for node_result in record["node_results"]:
+                    writer.writerow(
+                        {
+                            "topology": topology,
+                            "tick": tick,
+                            **node_result,
+                            **row.to_dict(),
+                        }
+                    )
+
+
+def _plot_comparison(frames: dict[str, object], output_path: Path):
+    colors = {"small_world": "#1f77b4", "radial_star": "#ff7f0e"}
+    styles = {"VeloGrid": "-", "MetroMove": "--"}
+    figure, axes = plt.subplots(2, 3, figsize=(18, 11))
+    figure.suptitle("Agentic Urban Mobility Competition by Network Topology")
+
+    series = (
+        (
+            axes[0, 0],
+            "Fleet deployed",
+            "Vehicles",
+            ("Total_VeloGrid_Fleet", "Total_MetroMove_Fleet"),
+        ),
+        (
+            axes[0, 1],
+            "Average market price",
+            "EUR",
+            ("Average_Price",),
+        ),
+        (
+            axes[0, 2],
+            "Profit by company",
+            "EUR per tick",
+            ("VeloGrid_Profit_EUR", "MetroMove_Profit_EUR"),
+        ),
+        (
+            axes[1, 0],
+            "Peripheral / central fleet ratio",
+            "Ratio",
+            ("VeloGrid_Equity_Ratio", "MetroMove_Equity_Ratio"),
+        ),
+        (
+            axes[1, 1],
+            "Equity fines",
+            "EUR per tick",
+            ("VeloGrid_Regulatory_Fine_EUR", "MetroMove_Regulatory_Fine_EUR"),
+        ),
+        (
+            axes[1, 2],
+            "Cumulative VeloGrid stockouts",
+            "Events",
+            ("Total_Stockouts",),
+        ),
+    )
+    labels = {
+        "Total_VeloGrid_Fleet": "VeloGrid fleet",
+        "Total_MetroMove_Fleet": "MetroMove fleet",
+        "Average_Price": "Market price",
+        "VeloGrid_Profit_EUR": "VeloGrid profit",
+        "MetroMove_Profit_EUR": "MetroMove profit",
+        "VeloGrid_Equity_Ratio": "VeloGrid equity",
+        "MetroMove_Equity_Ratio": "MetroMove equity",
+        "VeloGrid_Regulatory_Fine_EUR": "VeloGrid fine",
+        "MetroMove_Regulatory_Fine_EUR": "MetroMove fine",
+        "Total_Stockouts": "Stockouts",
+    }
+
+    for axis, title, ylabel, metrics in series:
+        for topology, frame in frames.items():
+            for metric in metrics:
+                if metric.endswith("_Equity_Ratio"):
+                    values = frame[metric].astype(float)
+                else:
+                    values = frame[metric]
+                company = (
+                    "VeloGrid"
+                    if "VeloGrid" in metric
+                    else "MetroMove"
+                    if "MetroMove" in metric
+                    else "VeloGrid"
+                )
+                axis.plot(
+                    frame["Tick"],
+                    values,
+                    label=f"{labels[metric]} - {topology.replace('_', ' ')}",
+                    color=colors[topology],
+                    linestyle=styles[company],
+                    marker="o",
+                    markersize=3,
+                )
+        if "Equity_Ratio" in " ".join(metrics):
+            axis.axhline(0.40, color="#555555", linestyle=":", label="Minimum 0.40")
+        axis.set_title(title)
+        axis.set_xlabel("Simulation tick")
+        axis.set_ylabel(ylabel)
+        axis.grid(True, alpha=0.3)
+        axis.legend(fontsize=8)
+
+    figure.tight_layout(rect=[0, 0, 1, 0.96])
+    figure.savefig(output_path, dpi=300)
+    plt.close(figure)
+    print(f"Comparison plot saved to: {output_path}")
+
+
+def run_topology_comparison(
+    ticks: int = DEFAULT_TICKS,
+    output_dir: Path = OUTPUT_DIR,
+    fine_rate: float = 0.01,
+    max_revisions: int = MAX_PROPOSAL_REVISIONS,
+    proposal_fn: ProposalFunction | None = None,
+    regulator_fn: RegulatorFunction | None = None,
+) -> dict[str, object]:
+    """Run the LLM-driven market in both topologies and save analysis outputs."""
+    if ticks <= 0:
+        raise ValueError("ticks must be positive")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    print("=" * 60)
+    print(f"RUNNING AGENTIC TOPOLOGY COMPARISON ({ticks} ticks per topology)")
+    print("=" * 60)
+
+    frames: dict[str, object] = {}
+    records: list[dict] = []
+    decisions_path = output_dir / "agent_decisions.json"
+
+    for topology in TOPOLOGIES:
+        print(f"-> Running {topology.replace('_', ' ')} with both company agents...")
+        model = UrbanMobilityModel(
+            topology_type=topology,
+            seed=42,
+            fine_rate=fine_rate,
+        )
+        save_topology_plot(model.graph, topology, output_dir)
+
+        def save_record(record: dict):
+            records.append(record)
+            _write_json(decisions_path, records)
+
+        run_agentic_simulation(
+            model=model,
+            ticks=ticks,
+            proposal_fn=proposal_fn,
+            regulator_fn=regulator_fn,
+            max_revisions=max_revisions,
+            on_tick=save_record,
+        )
+        frames[topology] = model.datacollector.get_model_vars_dataframe()
+
+    metrics_path = output_dir / "simulation_metrics.csv"
+    _save_metrics(frames, records, metrics_path)
+    print(f"Simulation metrics saved to: {metrics_path}")
+    if decisions_path.exists():
+        print(f"Full agent decisions saved to: {decisions_path}")
+
+    plot_path = output_dir / "experiment_comparison.png"
+    _plot_comparison(frames, plot_path)
+    return frames
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run per-tick LLM competition for VeloGrid and MetroMove."
+    )
+    parser.add_argument("--ticks", type=int, default=DEFAULT_TICKS)
+    parser.add_argument(
+        "--fine-rate",
+        type=float,
+        default=0.01,
+        help="Fraction of revenue charged as an equity fine (default: 0.01).",
+    )
+    parser.add_argument(
+        "--max-revisions",
+        type=int,
+        default=MAX_PROPOSAL_REVISIONS,
+        help="Maximum joint proposal revisions per tick.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=OUTPUT_DIR,
+        help="Directory for generated results.",
+    )
+    args = parser.parse_args()
+    run_topology_comparison(
+        ticks=args.ticks,
+        output_dir=args.output_dir,
+        fine_rate=args.fine_rate,
+        max_revisions=args.max_revisions,
+    )
+    print(f"\nAll results are in: {args.output_dir}")
 
 
 if __name__ == "__main__":
-    run_topology_comparison(ticks=15)
-    if verify_llm_config():
-        cooldown = int(os.getenv("TRIAL_COOLDOWN_SEC", "15"))
-        run_coupled_agentic_simulation(topology_type="radial_star", checkpoint_tick=8, total_ticks=15)
-        if cooldown > 0:
-            print(f"-> Cooling down {cooldown}s before consistency trials...")
-            time.sleep(cooldown)
-        run_consistency_trials()
-    print("\nAll experiments finished. Check ./logs/ for full agent chat transcripts!")
+    main()

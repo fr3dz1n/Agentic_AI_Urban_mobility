@@ -33,8 +33,9 @@ def solve_network_cournot(
 ) -> dict:
     """
     Solves Cournot-Nash equilibrium for ALL transit hubs in a single call.
-    Pass hub_demands as a dict mapping hub ID strings ('0' to '7') to their demand_a values,
-    e.g. {'0': 155, '1': 145, '2': 122, '3': 122, '4': 122, '5': 122, '6': 122, '7': 122}.
+    Pass hub_demands as a JSON object mapping quoted hub ID strings ("0" to "7")
+    to numeric demand_a values. Example arguments (valid JSON):
+    {"hub_demands":{"0":155,"1":145,"2":122,"3":122,"4":122,"5":122,"6":122,"7":122},"b":0.4,"c1":35.0,"c2":45.0}
     """
     q1_map = {}
     q2_map = {}
